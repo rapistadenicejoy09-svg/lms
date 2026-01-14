@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Learning Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <h1>🎓 LMS Portal</h1>
+                <p class="subtitle">Learning Management System</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Login As</label>
+                        <select id="role" required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p class="register-link">New user? <a href="#" id="showRegister">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="page">
+        <div class="login-container">
+            <div class="login-card">
+                <h1>📝 Register</h1>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regRole">Register As</label>
+                        <select id="regRole" required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+                <p class="register-link">Already have an account? <a href="#" id="showLogin">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardPage" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>🎓 LMS</h2>
+            </div>
+            <div class="nav-menu">
+                <span id="userInfo" class="user-info"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <!-- Navigation items will be dynamically generated based on role -->
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Dashboard Home -->
+                <div id="dashboardHome" class="content-section active">
+                    <h2>Dashboard</h2>
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- Stats will be dynamically generated -->
+                    </div>
+                </div>
+
+                <!-- Student Sections -->
+                <div id="studentCourses" class="content-section">
+                    <h2>My Courses</h2>
+                    <div id="studentCoursesList" class="courses-grid"></div>
+                </div>
+
+                <div id="studentSchedule" class="content-section">
+                    <h2>Class Schedule</h2>
+                    <div id="scheduleContent"></div>
+                </div>
+
+                <div id="studentMaterials" class="content-section">
+                    <h2>Learning Materials</h2>
+                    <div id="materialsContent"></div>
+                </div>
+
+                <div id="studentQuizzes" class="content-section">
+                    <h2>Quizzes & Exams</h2>
+                    <div id="quizzesContent"></div>
+                </div>
+
+                <div id="studentAssignments" class="content-section">
+                    <h2>Assignments</h2>
+                    <div id="assignmentsContent"></div>
+                </div>
+
+                <div id="studentGrades" class="content-section">
+                    <h2>Grades & Feedback</h2>
+                    <div id="gradesContent"></div>
+                </div>
+
+                <div id="studentAnnouncements" class="content-section">
+                    <h2>Announcements</h2>
+                    <div id="announcementsContent"></div>
+                </div>
+
+                <div id="studentProgress" class="content-section">
+                    <h2>Progress Tracking</h2>
+                    <div id="progressContent"></div>
+                </div>
+
+                <!-- Teacher Sections -->
+                <div id="teacherCourses" class="content-section">
+                    <h2>My Courses</h2>
+                    <button class="btn btn-primary" id="createCourseBtn">+ Create New Course</button>
+                    <div id="teacherCoursesList" class="courses-grid"></div>
+                </div>
+
+                <div id="teacherStudents" class="content-section">
+                    <h2>My Students</h2>
+                    <div id="studentsList"></div>
+                </div>
+
+                <div id="teacherGrading" class="content-section">
+                    <h2>Grade Submissions</h2>
+                    <div id="gradingContent"></div>
+                </div>
+
+                <div id="teacherAnnouncements" class="content-section">
+                    <h2>Post Announcement</h2>
+                    <form id="announcementForm">
+                        <div class="form-group">
+                            <label for="announcementTitle">Title</label>
+                            <input type="text" id="announcementTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="announcementContent">Content</label>
+                            <textarea id="announcementContent" rows="5" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="announcementCourse">Course</label>
+                            <select id="announcementCourse" required></select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Post Announcement</button>
+                    </form>
+                </div>
+
+                <div id="teacherAnalytics" class="content-section">
+                    <h2>Course Analytics</h2>
+                    <div id="analyticsContent"></div>
+                </div>
+
+                <!-- Admin Sections -->
+                <div id="adminUsers" class="content-section">
+                    <h2>User Management</h2>
+                    <div class="admin-controls">
+                        <button class="btn btn-primary" id="addUserBtn">+ Add User</button>
+                        <input type="text" id="userSearch" placeholder="Search users..." class="search-input">
+                    </div>
+                    <div id="usersList"></div>
+                </div>
+
+                <div id="adminCourses" class="content-section">
+                    <h2>All Courses</h2>
+                    <div id="allCoursesList" class="courses-grid"></div>
+                </div>
+
+                <div id="adminReports" class="content-section">
+                    <h2>Reports & Analytics</h2>
+                    <div id="reportsContent"></div>
+                </div>
+
+                <div id="adminSettings" class="content-section">
+                    <h2>System Settings</h2>
+                    <div id="settingsContent"></div>
+                </div>
+
+                <!-- Quiz Taking Section -->
+                <div id="quizTaking" class="content-section">
+                    <h2 id="quizTitle"></h2>
+                    <div id="quizContent"></div>
+                    <div id="quizTimer"></div>
+                    <button id="submitQuizBtn" class="btn btn-primary" style="display:none;">Submit Quiz</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal">
+            <span class="modal-close">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
